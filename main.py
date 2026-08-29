@@ -3,12 +3,12 @@ import imageio_ffmpeg
 import os
 import re
 import math
-
+import sys
 # ==========================================================
 # CONFIGURACIÓN
 # ==========================================================
 
-input_video = "video.mp4"
+input_video = "video.mkv"
 texto_archivo = "voz.txt"
 
 output_folder = "clips_verticales"
@@ -96,7 +96,7 @@ print("🎙️ GENERANDO VOZ IA")
 print("=" * 60)
 
 comando_voz = [
-    "python",
+    sys.executable,
     "-m",
     "piper",
 
@@ -361,18 +361,13 @@ while inicio < duracion_video:
     print("=" * 60)
 
 
-    # ======================================================
-    # CUÁNTA VOZ IA CORRESPONDE A ESTE CLIP
-    # ======================================================
+    # La narración empieza desde el principio
+    # en CADA clip generado=
 
-    voz_inicio = inicio
+    voz_inicio = 0
+    voz_fin = duracion_voz
 
-    voz_fin = min(
-        inicio + duracion,
-        duracion_voz
-    )
-
-    tiene_voz = voz_inicio < duracion_voz
+    tiene_voz = True
 
 
     # ======================================================
@@ -459,8 +454,7 @@ while inicio < duracion_video:
             # AUDIO ORIGINAL
             # ------------------------------------------
 
-            f"[2:a]"
-            f"atrim=start={max(0, duracion_voz - inicio)},"
+            f"[2:a]"            
             f"asetpts=PTS-STARTPTS"
             f"[original];"
 
