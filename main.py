@@ -22,6 +22,9 @@ archivo_voz = "narracion.wav"
 # Archivo temporal de subtítulos
 archivo_srt = "subtitulos.srt"
 
+# Imagen que aparecerá en la parte inferior
+imagen_overlay = "imagen.png"
+
 # Duración máxima de cada Short
 duracion_clip = 30
 
@@ -51,6 +54,17 @@ if not os.path.exists(modelo_voz):
     raise FileNotFoundError(
         f"No existe el modelo Piper: {modelo_voz}"
     )
+
+
+if not os.path.exists(imagen_overlay):
+    raise FileNotFoundError(
+        f"No existe la imagen: {imagen_overlay}"
+    )
+
+
+
+
+
 
 # ==========================================================
 # FUNCIÓN: DURACIÓN
@@ -321,10 +335,19 @@ setsar=1
 [video];
 
 [blur][video]
-overlay=0:(H-h)/2,
+overlay=0:(H-h)/2
+[base];
+
+[3:v]
+scale=500:-1
+[imagen];
+
+[base][imagen]
+overlay=(W-w)/2:H-h-80,
 format=yuv420p
 [outv]
 """
+
 
 
 # ==========================================================
@@ -424,6 +447,14 @@ while inicio < duracion_video:
 
             "-i",
             input_video,
+
+
+            # IMAGEN OVERLAY
+            "-loop",
+            "1",
+
+            "-i",
+            imagen_overlay,
 
             # ==========================================
             # DURACIÓN

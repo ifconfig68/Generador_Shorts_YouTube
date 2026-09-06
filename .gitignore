@@ -1,5 +1,12 @@
 @"
 vevn-piper/
+clips_verticales/
+voices/
 __pycache__/
 *.pyc
+*.wav
+*.str
+*.mp4
+*.mvk
+
 "@ | Out-File -Encoding utf8 .gitignore
